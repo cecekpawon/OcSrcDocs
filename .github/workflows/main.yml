@@ -14,7 +14,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Get Tag
         id: get_tag
@@ -33,7 +33,7 @@ jobs:
 
       - name: Import GPG key
         if: steps.compare.outputs.is_modified == 'yes'
-        uses: crazy-max/ghaction-import-gpg@v6
+        uses: crazy-max/ghaction-import-gpg@v7
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.PASSPHRASE }}
@@ -42,7 +42,7 @@ jobs:
 
       - name: Commit the updates
         if: steps.compare.outputs.is_modified == 'yes'
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@v11
         with:
           add: '${{ env.versioncheckpath }}'
           message: automated update
@@ -50,7 +50,7 @@ jobs:
 
       - name: Checkout Oc
         if: steps.compare.outputs.is_modified == 'yes'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: acidanthera/OpenCorePkg
           path: OpenCorePkg
